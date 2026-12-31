@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HeatSync-PWM – Gehäuse &amp; Verkabelungs-Draufsicht</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    header {
+      max-width: 1050px;
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: #f8fafc;
+    }
+    .subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--accent); }
+    button.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .board-wrap {
+      max-width: 1050px;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      overflow-x: auto;
+    }
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+    .legend {
+      max-width: 1050px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .legend-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+    .legend-card h3 {
+      margin: 0 0 6px 0;
+      font-size: 0.9rem;
+      color: #f8fafc;
+    }
+    .swatch {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      margin-right: 6px;
+      vertical-align: -1px;
+    }
+    .hidden { opacity: 0.08; transition: opacity 0.2s; }
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      header, .controls { display: none; }
+      .board-wrap, .legend-card { border-color: #999; background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>HeatSync-PWM – Draufsicht Gehäuse &amp; Verdrahtung (Maßstab 1 mm = 5 px)</h1>
+    <div class="subtitle">Gehäuse ca. 160 × 120 mm (Innen 154 × 114 mm) • Seeed XIAO ESP32-C6 + Grove Shield + RBS18120 + RBS18252 + Mean Well APV-8-5</div>
+  </div>
+  <div class="controls">
+    <button class="active" onclick="toggleLayer('all', this)">Alle Layer</button>
+    <button class="active" onclick="toggleLayer('layer-230v', this)">230 V AC</button>
+    <button class="active" onclick="toggleLayer('layer-5v', this)">5 V DC &amp; GND</button>
+    <button class="active" onclick="toggleLayer('layer-sig', this)">Signale (3,3 V / PWM)</button>
+    <button class="active" onclick="toggleLayer('layer-dims', this)">Maße &amp; 3D-Hinweise</button>
+  </div>
+</header>
+
+<div class="board-wrap">
+  <svg viewBox="0 0 980 760" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
+        <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#1e293b" stroke-width="1"/>
+        <path d="M 5 0 L 5 25 M 10 0 L 10 25 M 15 0 L 15 25 M 20 0 L 20 25 M 0 5 L 25 5 M 0 10 L 25 10 M 0 15 L 25 15 M 0 20 L 25 20"
+              fill="none" stroke="#172033" stroke-width="0.5"/>
+      </pattern>
+      <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+      </marker>
+    </defs>
+
+    <!-- Hintergrund -->
+    <rect width="980" height="760" fill="#0b1220" rx="10" />
+
+    <!-- Äußeres Gehäuse (160 x 120 mm = 800 x 600 px) -->
+    <rect x="90" y="55" width="800" height="600" rx="18" fill="#1e293b" stroke="#64748b" stroke-width="4" />
+    <!-- Innenraum (154 x 114 mm = 770 x 570 px) -->
+    <rect x="105" y="70" width="770" height="570" rx="10" fill="url(#grid)" stroke="#475569" stroke-width="1.5" />
+
+    <!-- 3D-Befestigungsdome (Ecken) -->
+    <g fill="#334155" stroke="#64748b" stroke-width="1.5">
+      <circle cx="122" cy="87" r="9" /><circle cx="122" cy="87" r="3.5" fill="#0b1220"/>
+      <circle cx="858" cy="87" r="9" /><circle cx="858" cy="87" r="3.5" fill="#0b1220"/>
+      <circle cx="122" cy="623" r="9" /><circle cx="122" cy="623" r="3.5" fill="#0b1220"/>
+      <circle cx="858" cy="623" r="9" /><circle cx="858" cy="623" r="3.5" fill="#0b1220"/>
+    </g>
+
+    <!-- 3D-gedruckte Isolier-Trennwand (zwischen 230V und Kleinspannung) -->
+    <g id="trennwand">
+      <!-- Unteres Segment -->
+      <rect x="305" y="160" width="14" height="480" fill="#475569" stroke="#94a3b8" stroke-width="1.5" />
+      <!-- Oberes Segment (lässt 5V-Durchführungs-Kerbe y=100..160) -->
+      <rect x="305" y="70" width="14" height="32" fill="#475569" stroke="#94a3b8" stroke-width="1.5" />
+      <text x="312" y="395" fill="#cbd5e1" font-size="11" font-weight="700" text-anchor="middle" transform="rotate(-90 312 395)">
+        3D-ISOLIER-TRENNWAND (3 mm PETG)
+      </text>
+      <text x="312" y="135" fill="#fbbf24" font-size="9" text-anchor="middle">5V-Kerbe</text>
+    </g>
+
+    <!-- Zonen-Hintergrund-Markierungen -->
+    <rect x="110" y="75" width="190" height="560" rx="6" fill="#7f1d1d" fill-opacity="0.12" stroke="#ef4444" stroke-opacity="0.25" stroke-dasharray="6 4"/>
+    <text x="205" y="92" fill="#fca5a5" font-size="11" font-weight="700" text-anchor="middle">230 V AC NETZ-ZONE</text>
+
+    <rect x="325" y="75" width="545" height="560" rx="6" fill="#0c4a6e" fill-opacity="0.12" stroke="#38bdf8" stroke-opacity="0.22" stroke-dasharray="6 4"/>
+    <text x="595" y="92" fill="#7dd3fc" font-size="11" font-weight="700" text-anchor="middle">KLEINSPANNUNG (5 V / 3,3 V / PWM)</text>
+
+    <!-- ========================================================= -->
+    <!-- KOMPONENTEN                                               -->
+    <!-- ========================================================= -->
+
+    <!-- 1. Mean Well APV-8-5 (30 x 60 mm = 150 x 300 px) -->
+    <g id="comp-psu">
+      <rect x="130" y="115" width="150" height="300" rx="6" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+      <rect x="142" y="155" width="126" height="190" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="205" y="215" fill="#0f172a" font-size="14" font-weight="800" text-anchor="middle">MEAN WELL</text>
+      <text x="205" y="236" fill="#0284c7" font-size="14" font-weight="800" text-anchor="middle">APV-8-5</text>
+      <text x="205" y="258" fill="#334155" font-size="11" text-anchor="middle">230V AC → 5V DC</text>
+      <text x="205" y="275" fill="#475569" font-size="10" text-anchor="middle">1,4 A • 7 W • IP42</text>
+      <text x="205" y="295" fill="#64748b" font-size="9.5" text-anchor="middle">(30 × 60 × 23,5 mm)</text>
+      <!-- DC Out (Oben) -->
+      <text x="205" y="133" fill="#dc2626" font-size="10" font-weight="700" text-anchor="middle">5 V DC OUT (+ / -)</text>
+      <!-- AC In (Unten) -->
+      <text x="205" y="400" fill="#991b1b" font-size="10" font-weight="700" text-anchor="middle">230 V AC IN (L / N)</text>
+    </g>
+
+    <!-- 2. WAGO 221-412 für 230 V (L & N) -->
+    <g id="comp-wago-ac">
+      <!-- WAGO L -->
+      <rect x="130" y="485" width="68" height="80" rx="5" fill="#cbd5e1" fill-opacity="0.25" stroke="#94a3b8" stroke-width="1.5"/>
+      <rect x="138" y="492" width="22" height="22" rx="2" fill="#f97316"/>
+      <rect x="168" y="492" width="22" height="22" rx="2" fill="#f97316"/>
+      <text x="164" y="538" fill="#f8fafc" font-size="10" font-weight="700" text-anchor="middle">WAGO 221</text>
+      <text x="164" y="553" fill="#fdba74" font-size="9.5" text-anchor="middle">L (Braun)</text>
+
+      <!-- WAGO N -->
+      <rect x="212" y="485" width="68" height="80" rx="5" fill="#cbd5e1" fill-opacity="0.25" stroke="#94a3b8" stroke-width="1.5"/>
+      <rect x="220" y="492" width="22" height="22" rx="2" fill="#f97316"/>
+      <rect x="250" y="492" width="22" height="22" rx="2" fill="#f97316"/>
+      <text x="246" y="538" fill="#f8fafc" font-size="10" font-weight="700" text-anchor="middle">WAGO 221</text>
+      <text x="246" y="553" fill="#93c5fd" font-size="9.5" text-anchor="middle">N (Blau)</text>
+    </g>
+
+    <!-- 3. WAGO 221-413 für +5V und GND Verteilung -->
+    <g id="comp-wago-dc">
+      <!-- WAGO +5V -->
+      <rect x="340" y="105" width="84" height="72" rx="5" fill="#cbd5e1" fill-opacity="0.25" stroke="#ef4444" stroke-width="1.5"/>
+      <rect x="347" y="111" width="18" height="18" rx="2" fill="#f97316"/>
+      <rect x="373" y="111" width="18" height="18" rx="2" fill="#f97316"/>
+      <rect x="399" y="111" width="18" height="18" rx="2" fill="#f97316"/>
+      <text x="382" y="150" fill="#fecaca" font-size="10" font-weight="700" text-anchor="middle">WAGO 3er</text>
+      <text x="382" y="165" fill="#f87171" font-size="10" font-weight="700" text-anchor="middle">+5 V DC</text>
+
+      <!-- WAGO GND -->
+      <rect x="436" y="105" width="84" height="72" rx="5" fill="#cbd5e1" fill-opacity="0.25" stroke="#94a3b8" stroke-width="1.5"/>
+      <rect x="443" y="111" width="18" height="18" rx="2" fill="#f97316"/>
+      <rect x="469" y="111" width="18" height="18" rx="2" fill="#f97316"/>
+      <rect x="495" y="111" width="18" height="18" rx="2" fill="#f97316"/>
+      <text x="478" y="150" fill="#f8fafc" font-size="10" font-weight="700" text-anchor="middle">WAGO 3er</text>
+      <text x="478" y="165" fill="#cbd5e1" font-size="10" font-weight="700" text-anchor="middle">GND (-V)</text>
+    </g>
+
+    <!-- 4. Grove Shield for XIAO (58 x 42 mm = 290 x 210 px) + XIAO ESP32-C6 -->
+    <g id="comp-xiao">
+      <!-- Shield PCB -->
+      <rect x="570" y="105" width="290" height="210" rx="8" fill="#065f46" stroke="#34d399" stroke-width="2"/>
+      <text x="775" y="130" fill="#d1fae5" font-size="11.5" font-weight="700" text-anchor="middle">Grove Shield</text>
+      <text x="775" y="146" fill="#a7f3d0" font-size="10" text-anchor="middle">for XIAO (58 × 42 mm)</text>
+      <text x="775" y="164" fill="#fde68a" font-size="9.5" text-anchor="middle">Grove VCC = 3,3 V!</text>
+
+      <!-- XIAO ESP32-C6 aufgesteckt (21 x 17,8 mm = 105 x 89 px) -->
+      <rect x="582" y="158" width="105" height="90" rx="4" fill="#111827" stroke="#6ee7b7" stroke-width="1.8"/>
+      <!-- USB-C Buchse -->
+      <rect x="574" y="185" width="16" height="36" rx="2" fill="#94a3b8" stroke="#e2e8f0"/>
+      <!-- USB-C Schraubklemmen-Adapter links herausragend -->
+      <rect x="526" y="181" width="48" height="44" rx="4" fill="#0f766e" stroke="#5eead4" stroke-width="1.5"/>
+      <text x="550" y="198" fill="#f8fafc" font-size="8.5" font-weight="700" text-anchor="middle">USB-C</text>
+      <text x="550" y="210" fill="#f8fafc" font-size="8" text-anchor="middle">Klemme</text>
+      <circle cx="534" cy="191" r="3" fill="#ef4444"/><circle cx="534" cy="215" r="3" fill="#000" stroke="#94a3b8"/>
+
+      <!-- ESP32-C6 Metall-Shield -->
+      <rect x="618" y="172" width="58" height="62" rx="3" fill="#475569" stroke="#94a3b8"/>
+      <text x="647" y="199" fill="#f8fafc" font-size="9.5" font-weight="700" text-anchor="middle">XIAO</text>
+      <text x="647" y="212" fill="#38bdf8" font-size="9" font-weight="700" text-anchor="middle">ESP32-C6</text>
+
+      <!-- Grove Ports (Unten am Shield) -->
+      <rect x="595" y="287" width="60" height="24" rx="2" fill="#f8fafc" stroke="#94a3b8"/>
+      <text x="625" y="303" fill="#0f172a" font-size="9.5" font-weight="800" text-anchor="middle">A0/D0</text>
+
+      <rect x="675" y="287" width="60" height="24" rx="2" fill="#f8fafc" stroke="#94a3b8" opacity="0.45"/>
+      <text x="705" y="303" fill="#0f172a" font-size="8.5" text-anchor="middle">IIC</text>
+
+      <rect x="755" y="287" width="68" height="24" rx="2" fill="#f8fafc" stroke="#94a3b8"/>
+      <text x="789" y="303" fill="#0f172a" font-size="9.5" font-weight="800" text-anchor="middle">UART (D6)</text>
+    </g>
+
+    <!-- 5. RBS18120 PC817 2-Kanal Optokoppler (36 x 32 mm = 180 x 160 px) -->
+    <g id="comp-opto">
+      <rect x="355" y="395" width="180" height="160" rx="6" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2"/>
+      <text x="445" y="422" fill="#dbeafe" font-size="11.5" font-weight="800" text-anchor="middle">RBS18120 (PC817)</text>
+      <text x="445" y="437" fill="#93c5fd" font-size="9.5" text-anchor="middle">2-Ch Optokoppler • 36 × 32 mm</text>
+
+      <!-- Klemmen Links (Heizungsseite) -->
+      <rect x="359" y="452" width="38" height="90" rx="3" fill="#16a34a" stroke="#86efac"/>
+      <text x="378" y="471" fill="#fff" font-size="8.5" font-weight="700" text-anchor="middle">IN1</text>
+      <text x="378" y="492" fill="#fff" font-size="8.5" font-weight="700" text-anchor="middle">GND1</text>
+      <text x="378" y="514" fill="#bbf7d0" font-size="7.5" text-anchor="middle">IN2</text>
+      <text x="378" y="534" fill="#bbf7d0" font-size="7.5" text-anchor="middle">GND2</text>
+
+      <!-- 2x PC817 ICs + Jumper in der Mitte -->
+      <rect x="424" y="460" width="32" height="24" rx="2" fill="#0f172a" stroke="#94a3b8"/>
+      <text x="440" y="475" fill="#cbd5e1" font-size="7.5" text-anchor="middle">817</text>
+      <rect x="424" y="494" width="32" height="24" rx="2" fill="#0f172a" stroke="#94a3b8"/>
+      <text x="440" y="509" fill="#cbd5e1" font-size="7.5" text-anchor="middle">817</text>
+      <rect x="430" y="528" width="26" height="14" rx="2" fill="#facc15"/>
+      <text x="443" y="538" fill="#000" font-size="7.5" font-weight="800" text-anchor="middle">JMP</text>
+
+      <!-- Klemmen Rechts (XIAO-Seite 3,3V) -->
+      <rect x="493" y="452" width="38" height="90" rx="3" fill="#16a34a" stroke="#86efac"/>
+      <text x="512" y="471" fill="#fff" font-size="8.5" font-weight="700" text-anchor="middle">VCC</text>
+      <text x="512" y="492" fill="#fff" font-size="8.5" font-weight="700" text-anchor="middle">GND</text>
+      <text x="512" y="514" fill="#fde047" font-size="8.5" font-weight="700" text-anchor="middle">OUT1</text>
+      <text x="512" y="534" fill="#bbf7d0" font-size="7.5" text-anchor="middle">OUT2</text>
+    </g>
+
+    <!-- 6. RBS18252 MOSFET Modul (34 x 17 mm = 170 x 85 px, dargestellt leicht höher 100 px für Klemmenlesbarkeit) -->
+    <g id="comp-mosfet">
+      <rect x="655" y="430" width="175" height="100" rx="6" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2"/>
+      <text x="742" y="450" fill="#eff6ff" font-size="11" font-weight="800" text-anchor="middle">RBS18252 MOSFET</text>
+      <text x="742" y="464" fill="#bfdbfe" font-size="9" text-anchor="middle">PWM 0–20 kHz • 34 × 17 mm</text>
+
+      <!-- Trigger-Klemmen Oben -->
+      <rect x="705" y="424" width="76" height="18" rx="2" fill="#16a34a" stroke="#86efac"/>
+      <text x="724" y="436" fill="#fde047" font-size="8" font-weight="700" text-anchor="middle">TRIG</text>
+      <text x="762" y="436" fill="#fff" font-size="8" font-weight="700" text-anchor="middle">GND</text>
+
+      <!-- 2x MOSFETs -->
+      <rect x="712" y="478" width="24" height="22" fill="#0f172a" stroke="#64748b"/>
+      <rect x="748" y="478" width="24" height="22" fill="#0f172a" stroke="#64748b"/>
+
+      <!-- VIN Links -->
+      <rect x="650" y="472" width="38" height="48" rx="2" fill="#16a34a" stroke="#86efac"/>
+      <text x="669" y="489" fill="#fecaca" font-size="8" font-weight="700" text-anchor="middle">VIN+</text>
+      <text x="669" y="510" fill="#fff" font-size="8" font-weight="700" text-anchor="middle">VIN-</text>
+
+      <!-- OUT Rechts/Unten -->
+      <rect x="795" y="472" width="40" height="48" rx="2" fill="#16a34a" stroke="#86efac"/>
+      <text x="815" y="489" fill="#fff" font-size="8" font-weight="700" text-anchor="middle">OUT+</text>
+      <text x="815" y="510" fill="#fff" font-size="8" font-weight="700" text-anchor="middle">OUT-</text>
+
+      <!-- 10 kOhm Widerstand direkt in OUT+ / OUT- -->
+      <line x1="835" y1="485" x2="852" y2="485" stroke="#cbd5e1" stroke-width="2"/>
+      <line x1="835" y1="508" x2="852" y2="508" stroke="#cbd5e1" stroke-width="2"/>
+      <line x1="852" y1="485" x2="852" y2="508" stroke="#cbd5e1" stroke-width="2"/>
+      <rect x="845" y="489" width="14" height="16" rx="2" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1"/>
+      <text x="852" y="523" fill="#7dd3fc" font-size="9" font-weight="700" text-anchor="middle">10 kΩ</text>
+    </g>
+
+    <!-- ========================================================= -->
+    <!-- KABELVERSCHRAUBUNGEN (UNTEN AM GEHÄUSE)                   -->
+    <!-- ========================================================= -->
+    <g id="glands" fill="#475569" stroke="#94a3b8" stroke-width="2">
+      <!-- M16 230V -->
+      <rect x="175" y="636" width="56" height="28" rx="4"/>
+      <text x="203" y="654" fill="#fff" font-size="9" font-weight="700" text-anchor="middle" stroke="none">PG / M16</text>
+      <!-- M16 Viessmann -->
+      <rect x="405" y="636" width="56" height="28" rx="4"/>
+      <text x="433" y="654" fill="#fff" font-size="9" font-weight="700" text-anchor="middle" stroke="none">PG / M16</text>
+      <!-- M16 OEG Pumpe -->
+      <rect x="720" y="636" width="56" height="28" rx="4"/>
+      <text x="748" y="654" fill="#fff" font-size="9" font-weight="700" text-anchor="middle" stroke="none">PG / M16</text>
+    </g>
+
+    <!-- ========================================================= -->
+    <!-- LAYER: 230 V AC VERKABELUNG                               -->
+    <!-- ========================================================= -->
+    <g class="layer-230v" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- L Braun rein + zu APV-8-5 -->
+      <path d="M 190 710 L 190 610 L 149 610 L 149 514" stroke="#b45309"/>
+      <path d="M 179 514 L 179 415" stroke="#b45309"/>
+      <!-- N Blau rein + zu APV-8-5 -->
+      <path d="M 216 710 L 216 610 L 231 610 L 231 514" stroke="#3b82f6"/>
+      <path d="M 261 514 L 261 415" stroke="#3b82f6"/>
+
+      <text x="203" y="728" fill="#fca5a5" font-size="11.5" font-weight="700" text-anchor="middle" stroke="none">
+        1) 230 V AC Zuleitung (Braun = L, Blau = N)
+      </text>
+    </g>
+
+    <!-- ========================================================= -->
+    <!-- LAYER: 5 V DC & GND VERKABELUNG                           -->
+    <!-- ========================================================= -->
+    <g class="layer-5v" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <!-- APV-8-5 -> WAGO +5V / GND (durch Trennwand-Kerbe y=115..150) -->
+      <path d="M 180 115 L 180 96 L 356 96 L 356 120" stroke="#ef4444"/>
+      <path d="M 230 115 L 230 82 L 452 82 L 452 120" stroke="#94a3b8"/>
+
+      <!-- WAGO +5V -> USB-C Klemme (+) -->
+      <path d="M 408 120 L 408 191 L 534 191" stroke="#ef4444"/>
+      <!-- WAGO GND -> USB-C Klemme (-) -->
+      <path d="M 504 120 L 504 215 L 534 215" stroke="#94a3b8"/>
+
+      <!-- WAGO +5V -> RBS18252 VIN+ -->
+      <path d="M 382 120 L 382 355 L 618 355 L 618 484 L 650 484" stroke="#ef4444"/>
+      <!-- WAGO GND -> RBS18252 VIN- -->
+      <path d="M 478 120 L 478 368 L 606 368 L 606 508 L 650 508" stroke="#94a3b8"/>
+    </g>
+
+    <!-- ========================================================= -->
+    <!-- LAYER: SIGNALE (EM-SM1, GROVE 3,3V, OEG PWM)              -->
+    <!-- ========================================================= -->
+    <g class="layer-sig" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Viessmann EM-SM1 -> RBS18120 IN1 / GND1 -->
+      <path d="M 422 710 L 422 605 L 338 605 L 338 468 L 359 468" stroke="#f59e0b"/>
+      <path d="M 444 710 L 444 592 L 348 592 L 348 489 L 359 489" stroke="#64748b"/>
+      <text x="433" y="728" fill="#fde68a" font-size="11.5" font-weight="700" text-anchor="middle" stroke="none">
+        2) Viessmann EM-SM1 (+ / -)
+      </text>
+
+      <!-- Grove Port A0/D0 <-> RBS18120 Ausgang (VCC 3,3V, GND, OUT1) -->
+      <!-- Rot 3,3V -->
+      <path d="M 608 311 L 608 340 L 558 340 L 558 468 L 531 468" stroke="#f87171" stroke-dasharray="5 3"/>
+      <!-- Schwarz GND -->
+      <path d="M 624 311 L 624 380 L 570 380 L 570 489 L 531 489" stroke="#94a3b8" stroke-dasharray="5 3"/>
+      <!-- Gelb Signal D0 -->
+      <path d="M 640 311 L 640 392 L 582 392 L 582 511 L 531 511" stroke="#facc15"/>
+
+      <!-- Grove Port UART (D6) -> RBS18252 TRIG / GND -->
+      <!-- Gelb Signal D6 -->
+      <path d="M 774 311 L 774 382 L 724 382 L 724 424" stroke="#facc15"/>
+      <!-- Schwarz GND -->
+      <path d="M 792 311 L 792 394 L 762 394 L 762 424" stroke="#94a3b8"/>
+
+      <!-- RBS18252 OUT+ / OUT- -> OEG Pumpe -->
+      <path d="M 815 472 L 815 415 L 860 415 L 860 610 L 736 610 L 736 710" stroke="#f8fafc"/>
+      <path d="M 815 520 L 815 588 L 758 588 L 758 710" stroke="#64748b"/>
+      <text x="748" y="728" fill="#e2e8f0" font-size="11.5" font-weight="700" text-anchor="middle" stroke="none">
+        3) OEG Pumpe (Weiß = PWM, Schwarz = GND)
+      </text>
+    </g>
+
+    <!-- ========================================================= -->
+    <!-- LAYER: MASSE & CAD-HINWEISE                               -->
+    <!-- ========================================================= -->
+    <g class="layer-dims" fill="#38bdf8" stroke="#38bdf8" font-size="12" font-weight="700">
+      <!-- Breite 160 mm -->
+      <line x1="90" y1="30" x2="890" y2="30" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+      <rect x="445" y="18" width="90" height="22" fill="#0b1220" stroke="none"/>
+      <text x="490" y="34" text-anchor="middle" stroke="none">160 mm</text>
+
+      <!-- Fachbreiten 42 mm / 108 mm -->
+      <line x1="105" y1="678" x2="305" y2="678" stroke-width="1.2"/>
+      <text x="205" y="693" font-size="10.5" text-anchor="middle" stroke="none">40 mm (230 V)</text>
+      <line x1="319" y1="678" x2="875" y2="678" stroke-width="1.2"/>
+      <text x="595" y="693" font-size="10.5" text-anchor="middle" stroke="none">111 mm (Kleinspannung)</text>
+
+      <!-- Höhe 120 mm -->
+      <line x1="55" y1="55" x2="55" y2="655" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+      <rect x="18" y="340" width="70" height="24" fill="#0b1220" stroke="none"/>
+      <text x="53" y="357" text-anchor="middle" stroke="none">120 mm</text>
+
+      <!-- Höhen-Hinweis -->
+      <text x="868" y="675" fill="#94a3b8" font-size="10" text-anchor="end" stroke="none">
+        Empfohlene lichte Innenhöhe: mind. 35–40 mm
+      </text>
+    </g>
+  </svg>
+</div>
+
+<div class="legend">
+  <div class="legend-card">
+    <h3><span class="swatch" style="background:#b45309"></span><span class="swatch" style="background:#3b82f6"></span>230 V AC (Links, getrennt)</h3>
+    Zuleitung durch linke PG-Verschraubung auf <b>2× WAGO 221-412</b> (L Braun, N Blau) und weiter zum <b>Mean Well APV-8-5</b>. Schutzleiter (PE), falls vorhanden, auf eine 3. WAGO-Klemme blindklemmen.
+  </div>
+  <div class="legend-card">
+    <h3><span class="swatch" style="background:#ef4444"></span><span class="swatch" style="background:#94a3b8"></span>5 V DC Versorgung</h3>
+    Ausgang des Mean Well über Kerbe in der Trennwand auf <b>2× WAGO 221-413</b>. Von dort parallel an:
+    <br>1) <b>USB-C Schraubklemme</b> am XIAO ESP32-C6
+    <br>2) <b>RBS18252 (VIN+ / VIN-)</b>
+  </div>
+  <div class="legend-card">
+    <h3><span class="swatch" style="background:#facc15"></span><span class="swatch" style="background:#f87171"></span>Grove &amp; PWM Signale</h3>
+    <b>Eingang (A0/D0):</b> Grove-Kabel 1 versorgt den Ausgang von RBS18120 mit <b>3,3 V</b> (gestrichelt Rot/Schwarz) und liest <b>D0 / GPIO0</b> (Gelb).
+    <br><b>Ausgang (UART):</b> Grove-Kabel 2 gibt <b>D6 / GPIO16</b> (Gelb) + GND an RBS18252 (3,3-V-Leitung bleibt frei!).
+  </div>
+  <div class="legend-card">
+    <h3><span class="swatch" style="background:#38bdf8"></span>3D-Gehäuse &amp; Check-Tipps</h3>
+    • <b>10 kΩ Widerstand</b> direkt parallel in <b>OUT+ / OUT-</b> klemmen.
+    <br>• Vor PC-USB-Verbindung am XIAO immer zuerst 230 V freischalten &amp; USB-C-Klemme abziehen (danach OTA per WLAN nutzen!).
+    <br>• Für Hutschiene alternativ <b>Mean Well HDR-15-5</b> neben das Gehäuse setzen.
+  </div>
+</div>
+
+<script>
+  function toggleLayer(cls, btn) {
+    const allBtns = document.querySelectorAll('.controls button');
+    if (cls === 'all') {
+      document.querySelectorAll('.layer-230v, .layer-5v, .layer-sig, .layer-dims').forEach(el => el.classList.remove('hidden'));
+      allBtns.forEach(b => b.classList.add('active'));
+      return;
+    }
+    btn.classList.toggle('active');
+    const targets = document.querySelectorAll('.' + cls);
+    targets.forEach(el => el.classList.toggle('hidden', !btn.classList.contains('active')));
+  }
+</script>
+
+</body>
+</html>
